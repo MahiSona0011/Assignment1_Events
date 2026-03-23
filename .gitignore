@@ -337,7 +337,7 @@ OpenCover/
 
 # Azure Stream Analytics local run output
 ASALocalRun/
-
+.appsettings.json
 # MSBuild Binary and Structured Log
 *.binlog
 
@@ -346,7 +346,8 @@ ASALocalRun/
 
 # MFractors (Xamarin productivity tool) working folder
 .mfractor/
-
+appsettings.Development.json
+appsettings.*.local.json
 # Local History for Visual Studio
 .localhistory/
 
