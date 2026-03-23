@@ -1,0 +1,42 @@
+﻿@model Assignment1_Events.Models.Event
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<h1>Create Event</h1>
+
+<form asp-controller="Events" asp-action="Create" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Title"></label>
+        <input class="form-control" asp-for="Title" />
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Title)</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Description"></label>
+        <textarea class="form-control" asp-for="Description" rows="4"></textarea>
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Description)</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Date"></label>
+        <input class="form-control" asp-for="Date" type="datetime-local"
+               value="@Model.Date.ToString("yyyy-MM-ddTHH:mm")" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Location"></label>
+        <input class="form-control" asp-for="Location" />
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Location)</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Banner Image</label>
+        <input class="form-control" type="file" name="bannerFile" accept="image/*" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Create</button>
+    <a class="btn btn-secondary" asp-controller="Events" asp-action="Index">Back to List</a>
+</form>

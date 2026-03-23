@@ -1,0 +1,37 @@
+﻿@model IList<Assignment1_Events.Models.Attendee>
+@{
+    ViewData["Title"] = "Attendees";
+    var eventTitle = ViewData["EventTitle"] as string ?? "";
+    var eventId = (int)(ViewData["EventId"] ?? 0);
+}
+
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+    <div>
+        <h1 class="mb-0">Manage Attendees</h1>
+        <div class="text-muted">@eventTitle</div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" asp-controller="Attendees" asp-action="Create" asp-route-eventId="@eventId">Add Attendee</a>
+        <a class="btn btn-secondary" asp-controller="Events" asp-action="Details" asp-route-id="@eventId">Back to Event</a>
+    </div>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Name</th><th>Email</th><th class="text-end"></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Name</td>
+                <td>@a.Email</td>
+                <td class="text-end">
+                    <a asp-controller="Attendees" asp-action="Edit" asp-route-eventId="@eventId" asp-route-id="@a.Id">Edit</a> |
+                    <a asp-controller="Attendees" asp-action="Delete" asp-route-eventId="@eventId" asp-route-id="@a.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

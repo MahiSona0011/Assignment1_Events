@@ -1,7 +1,7 @@
-﻿
-using Assignment1_Events.Models;
+﻿using Assignment1_Events.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Assignment1_Events.Models
 {
@@ -9,11 +9,19 @@ namespace Assignment1_Events.Models
     {
         public int Id { get; set; }
 
-        public string Title { get; set; }
+        [Required]
+        public string Title { get; set; } = "";
 
-        public DateTime Date { get; set; }
+        [Required]
+        public string Description { get; set; } = "";
 
-        public string Location { get; set; }
+        public DateTime Date { get; set; } = DateTime.Now;
+
+        [Required]
+        public string Location { get; set; } = "";
+
+        // Store the banner link here (SAS URL is fine)
+        public string BannerUrl { get; set; } = "";
 
         public List<Attendee> Attendees { get; set; } = new List<Attendee>();
     }

@@ -1,0 +1,50 @@
+﻿@model Assignment1_Events.Models.Event
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+    <h1 class="mb-0">@Model.Title</h1>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+        <a class="btn btn-outline-danger" asp-controller="Events" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+        <a class="btn btn-secondary" asp-controller="Events" asp-action="Index">Back</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.BannerUrl))
+{
+    <div class="mb-3">
+        <div class="ratio ratio-21x9 rounded overflow-hidden shadow-sm">
+            <img src="@Model.BannerUrl" alt="Event Banner" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+    </div>
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Date:</strong> @Model.Date.ToString("yyyy-MM-dd HH:mm")</p>
+        <p><strong>Location:</strong> @Model.Location</p>
+    </div>
+</div>
+
+<h3>Attendees (@Model.Attendees.Count)</h3>
+
+@if (Model.Attendees.Count == 0)
+{
+    <p class="text-muted">No attendees yet.</p>
+}
+else
+{
+    <ul class="list-group mb-3">
+        @foreach (var a in Model.Attendees)
+        {
+            <li class="list-group-item">@a.Name (@a.Email)</li>
+        }
+    </ul>
+}
+
+<div class="d-flex gap-2">
+    <a class="btn btn-primary" asp-controller="Attendees" asp-action="Index" asp-route-eventId="@Model.Id">Manage Attendees</a>
+</div>

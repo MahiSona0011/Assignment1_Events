@@ -1,0 +1,28 @@
+﻿@model Assignment1_Events.Models.Attendee
+@{
+    ViewData["Title"] = "Edit Attendee";
+    var eventId = (int)(ViewData["EventId"] ?? Model.EventId);
+}
+
+<h1>Edit Attendee</h1>
+
+<form asp-controller="Attendees" asp-action="Edit" asp-route-eventId="@eventId" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="EventId" value="@eventId" />
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Name"></label>
+        <input class="form-control" asp-for="Name" />
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Name)</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Email"></label>
+        <input class="form-control" asp-for="Email" />
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Email)</span>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" asp-controller="Attendees" asp-action="Index" asp-route-eventId="@eventId">Cancel</a>
+</form>

@@ -1,0 +1,52 @@
+﻿@model Assignment1_Events.Models.Event
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<h1>Edit Event</h1>
+
+@if (!string.IsNullOrWhiteSpace(Model.BannerUrl))
+{
+    <div class="mb-3">
+        <div class="ratio ratio-21x9 rounded overflow-hidden shadow-sm">
+            <img src="@Model.BannerUrl" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+    </div>
+}
+
+<form asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Title"></label>
+        <input class="form-control" asp-for="Title" />
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Title)</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Description"></label>
+        <textarea class="form-control" asp-for="Description" rows="4"></textarea>
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Description)</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Date"></label>
+        <input class="form-control" asp-for="Date" type="datetime-local"
+               value="@Model.Date.ToString("yyyy-MM-ddTHH:mm")" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Location"></label>
+        <input class="form-control" asp-for="Location" />
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Location)</span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Replace Banner</label>
+        <input class="form-control" type="file" name="bannerFile" accept="image/*" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" asp-controller="Events" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+</form>
