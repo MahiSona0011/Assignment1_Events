@@ -30,7 +30,6 @@
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
 
-                        <!-- Assignment 2: Event Manager must point to EventsController -->
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Events" asp-action="Index">Event Manager</a>
                         </li>
@@ -40,7 +39,9 @@
                         </li>
                     </ul>
 
-                    <span class="badge rounded-pill text-bg-primary">CST8359</span>
+                    <partial name="_LoginPartial" />
+
+                    <span class="badge rounded-pill text-bg-primary ms-3">CST8359</span>
                 </div>
             </div>
         </nav>
