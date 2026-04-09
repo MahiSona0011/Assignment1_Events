@@ -14,7 +14,7 @@ namespace Assignment1_Events.Data
             var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
 
-            context.Database.EnsureCreated();
+            //context.Database.EnsureCreated();
 
             string[] roles = { "Organizer", "Attendee" };
 

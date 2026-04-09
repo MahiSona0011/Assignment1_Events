@@ -21,13 +21,16 @@ builder.Services.AddScoped<BlobStorageService>();
 
 var app = builder.Build();
 
-// Seed database
+// Apply migrations + seed data
 using (var scope = app.Services.CreateScope())
 {
-    await DbInitializer.Initialize(scope.ServiceProvider);
+    var services = scope.ServiceProvider;
+    var db = services.GetRequiredService<ApplicationDbContext>();
+
+    await db.Database.MigrateAsync();
+    await DbInitializer.Initialize(services);
 }
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
