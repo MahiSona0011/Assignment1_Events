@@ -50,7 +50,9 @@ Desktop.ini
 
 ## App settings (keep passwords/keys out of git)
 appsettings.Development.json
-appsettings.*.local.json
+appsettings.local.json
+appsettings.json
+appsettings.*
 
 # If you accidentally put secrets in appsettings.json, DO NOT ignore it after committing.
 # Clean history instead. But for now we keep appsettings.json tracked.

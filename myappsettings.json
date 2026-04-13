@@ -1,0 +1,20 @@
+﻿{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=sona0011\\MSSQLLocalDB;Database=sona0011assignment2;Trusted_Connection=True;MultipleActiveResultSets=true"
+  },
+
+  "BlobStorage": {
+    "ConnectionString": "Server=tcp:sona0011.database.windows.net,1433;Initial Catalog=sona0011assignment2;Persist Security Info=False;User ID=sona0011;Password={your_password};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;",
+    "ContainerName": "event-banners"
+  }
+
+
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+
+  "AllowedHosts": "*"
+}

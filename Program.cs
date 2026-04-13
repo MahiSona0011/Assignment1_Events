@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.SqlServer;
 
 var builder = WebApplication.CreateBuilder(args);
+//builder.Configuration.AddJsonFile("myappsettings.json", optional: false, reloadOnChange: true);
 
 builder.Services.AddControllersWithViews();
 
