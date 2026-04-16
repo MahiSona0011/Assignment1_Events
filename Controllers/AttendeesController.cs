@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace Assignment1_Events.Controllers
 {
+    using Microsoft.AspNetCore.Authorization;
+
+    [Authorize(Roles = "Organizer")]
     [Route("events/{eventId:int}/attendees")]
     public class AttendeesController : Controller
     {

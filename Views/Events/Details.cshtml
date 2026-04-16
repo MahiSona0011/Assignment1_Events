@@ -1,7 +1,11 @@
 ﻿@model Assignment1_Events.Models.Event
+@using System.Security.Claims
 
 @{
     ViewData["Title"] = "Event Details";
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var isRegistered = !string.IsNullOrEmpty(currentUserId) &&
+                       Model.Attendees.Any(a => a.UserId == currentUserId);
 }
 
 <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
@@ -27,6 +31,11 @@
     </div>
 </div>
 
+@if (User.IsInRole("Organizer"))
+{
+    <div id="organizerNotification" class="alert alert-info d-none"></div>
+}
+
 @if (!string.IsNullOrWhiteSpace(Model.BannerUrl))
 {
     <div class="mb-3">
@@ -44,21 +53,47 @@
     </div>
 </div>
 
-<h3>Attendees (@Model.Attendees.Count)</h3>
-
-@if (Model.Attendees.Count == 0)
+@if (User.Identity?.IsAuthenticated == true)
 {
-    <p class="text-muted">No attendees yet.</p>
+    <div class="mb-3">
+        @if (isRegistered)
+        {
+            <form asp-action="Unregister" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-danger">Unregister</button>
+            </form>
+        }
+        else
+        {
+            <form asp-action="Register" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-success">Register for Event</button>
+            </form>
+        }
+    </div>
 }
 else
 {
-    <ul class="list-group mb-3">
-        @foreach (var a in Model.Attendees)
+    <div class="alert alert-secondary">
+        Please log in to register for this event.
+    </div>
+}
+
+<h3>Attendees (<span id="attendeeCount">@Model.Attendees.Count</span>)</h3>
+
+<ul id="attendeeList" class="list-group mb-3">
+    @if (Model.Attendees.Count == 0)
+    {
+        <li class="list-group-item text-muted">No attendees yet.</li>
+    }
+    else
+    {
+        @foreach (var a in Model.Attendees.OrderBy(a => a.Name))
         {
             <li class="list-group-item">@a.Name (@a.Email)</li>
         }
-    </ul>
-}
+    }
+</ul>
 
 @if (User.IsInRole("Organizer"))
 {
@@ -68,4 +103,66 @@ else
            asp-action="Index"
            asp-route-eventId="@Model.Id">Manage Attendees</a>
     </div>
+}
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    <script>
+        const eventId = @Model.Id;
+        const eventGroup = `event-${eventId}`;
+        const isOrganizer = '@User.IsInRole("Organizer")'.toLowerCase() === 'true';
+        const currentUserId = '@currentUserId';
+        const organizerGroup = `organizer-${currentUserId}`;
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/eventHub")
+            .build();
+
+        connection.on("AttendeeUpdated", function (count, attendees) {
+            document.getElementById("attendeeCount").innerText = count;
+
+            const list = document.getElementById("attendeeList");
+            list.innerHTML = "";
+
+            if (!attendees || attendees.length === 0) {
+                list.innerHTML = '<li class="list-group-item text-muted">No attendees yet.</li>';
+                return;
+            }
+
+            attendees.forEach(a => {
+                const li = document.createElement("li");
+                li.className = "list-group-item";
+                li.textContent = `${a.name} (${a.email})`;
+                list.appendChild(li);
+            });
+        });
+
+        connection.on("OrganizerNotification", function (message) {
+            if (isOrganizer) {
+                const box = document.getElementById("organizerNotification");
+                if (box) {
+                    box.classList.remove("d-none");
+                    box.textContent = message;
+
+                    // auto-hide after 4 seconds (optional)
+                    setTimeout(() => {
+                        box.classList.add("d-none");
+                    }, 4000);
+                }
+            }
+        });
+
+        connection.start()
+            .then(function () {
+                return connection.invoke("JoinEventGroup", eventGroup);
+            })
+            .then(function () {
+                if (isOrganizer && currentUserId) {
+                    return connection.invoke("JoinOrganizerGroup", organizerGroup);
+                }
+            })
+            .catch(function (err) {
+                console.error(err.toString());
+            });
+    </script>
 }

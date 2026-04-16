@@ -23,6 +23,8 @@ namespace Assignment1_Events.Models
         // Store the banner link here (SAS URL is fine)
         public string BannerUrl { get; set; } = "";
 
+        public string OrganizerUserId { get; set; } = "";
+
         public List<Attendee> Attendees { get; set; } = new List<Attendee>();
     }
 }

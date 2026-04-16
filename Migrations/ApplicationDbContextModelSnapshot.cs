@@ -38,9 +38,14 @@ namespace Assignment1_Events.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("EventId");
+                    b.HasIndex("EventId", "UserId")
+                        .IsUnique();
 
                     b.ToTable("Attendees");
                 });
@@ -65,6 +70,10 @@ namespace Assignment1_Events.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OrganizerUserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

@@ -22,6 +22,10 @@ namespace Assignment1_Events.Data
                 .WithOne(a => a.Event!)
                 .HasForeignKey(a => a.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Attendee>()
+                .HasIndex(a => new { a.EventId, a.UserId })
+                .IsUnique();
         }
     }
 }
